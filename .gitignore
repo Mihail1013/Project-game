@@ -12,3 +12,5 @@
 *.suo
 *.user
 *.pdb
+.vsconfig
+core_mechanics.slnx
