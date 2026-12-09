@@ -104,7 +104,7 @@ public class PlayerMovement : MonoBehaviour
                 speedParam = isRunning ? 2f : 1f;
             }
             // Плавно меняем параметр Speed
-            animator.SetFloat("Speed", speedParam, 0.1f, Time.deltaTime);
+            animator.SetFloat("Speed", speedParam);
         }
     }
 }
