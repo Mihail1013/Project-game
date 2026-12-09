@@ -518,9 +518,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1d8bf33fc9c78f4f8851ce8735b92d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 6
-  gravity: -9.81
+  walkSpeed: 3
+  runSpeed: 6
   rotationSpeed: 10
+  jumpHeight: 1.2
+  gravity: -9.81
   cameraTransform: {fileID: 2081412375}
 --- !u!143 &931123183
 CharacterController:
