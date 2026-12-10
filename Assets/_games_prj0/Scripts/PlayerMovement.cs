@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Настройки прыжка")]
     public float jumpHeight = 1.2f;
-    public float gravity = -25f; // Увеличенная гравитация для резкого прыжка
+    public float gravity = -25f;
 
     [Header("Ссылки")]
     public Transform cameraTransform;
@@ -40,7 +40,6 @@ public class PlayerMovement : MonoBehaviour
         // 1. Проверка на землю
         isGrounded = controller.isGrounded;
 
-        // Передаем в Аниматор, стоим мы на земле или падаем (для перехода из прыжка в бег)
         if (animator != null)
         {
             animator.SetBool("IsGrounded", isGrounded);
@@ -61,7 +60,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 right = cameraTransform.right;
         forward.y = 0f;
         right.y = 0f;
-        forward.Normalize();
+        forward.Normalize();                                                            //ЭЩКЕРЕЕЕ
         right.Normalize();
 
         Vector3 moveDirection = (forward * vertical + right * horizontal).normalized;
@@ -104,7 +103,7 @@ public class PlayerMovement : MonoBehaviour
                 speedParam = isRunning ? 2f : 1f;
             }
             // Плавно меняем параметр Speed
-            animator.SetFloat("Speed", speedParam);
+            animator.SetFloat("Speed", speedParam, 0.1f, Time.deltaTime);
         }
     }
 }
